@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
-// import { Toaster } from "sonner";
+import { Toaster } from "sonner";
 
 import { ThemeProvider } from "./components/ui/theme-provider";
 import { routeTree } from "./routeTree.gen";
@@ -22,7 +22,7 @@ function App() {
     <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
       <QueryClientProvider client={queryClient}>
         <RouterProvider router={router} defaultPreload="intent" />
-        {/*<Toaster theme="dark" />*/}
+        <Toaster theme="dark" />
       </QueryClientProvider>
     </ThemeProvider>
   );
