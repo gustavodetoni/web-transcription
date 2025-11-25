@@ -39,7 +39,11 @@ export function LoginForm({
     try {
       toast.loading("Entrando...", { id: "loading-login" });
       await login(data);
-      navigate({ to: "/", replace: true });
+      navigate({
+        to: "/dashboard/$squadId",
+        params: { squadId: "" },
+        replace: true,
+      });
       form.reset();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Erro ao entrar");

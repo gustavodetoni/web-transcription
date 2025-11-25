@@ -112,8 +112,8 @@ export function DataTable<TData, TValue>({
     <div>
       {Toolbar && <Toolbar table={table} {...toolbarProps} />}
       <div className={className}>
-        <Table className="bg-sidebar-accent min-w-full">
-          <TableHeader className="sticky top-0 bg-sidebar-accent z-10">
+        <Table className="border rounded-md min-w-full">
+          <TableHeader className="sticky top-0 z-10">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header, index) => {
@@ -121,7 +121,7 @@ export function DataTable<TData, TValue>({
                     <TableHead
                       key={`${header.id}-${index}`}
                       colSpan={header.colSpan}
-                      className="py-4"
+                      className="py-1"
                     >
                       {header.isPlaceholder
                         ? null

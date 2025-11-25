@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+export const StatusTranscriptionSchema = z.enum([
+  "COMPLETED",
+  "CATEGORIZING",
+  "TRANSCRIBING",
+  "UPLOADING",
+  "ERROR",
+]);
+
+export type StatusTranscription = z.infer<typeof StatusTranscriptionSchema>;
+
 export const TranscriptionSchema = z.object({
   id: z.string(),
   title: z.string(),
@@ -7,13 +17,13 @@ export const TranscriptionSchema = z.object({
   duration: z.number(),
   squadId: z.string(),
   category: z.string(),
-  status: z.enum(["COMPLETED", "PENDING", "PROCESSING", "FAILED"]),
+  status: StatusTranscriptionSchema.nullable(),
   keywords: z.string(),
   resume: z.string(),
   pinned: z.boolean(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  deletedAt: z.string().datetime().nullable(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+  deletedAt: z.date().nullable(),
   isDeleted: z.boolean(),
 });
 

@@ -86,6 +86,28 @@ export class FetcherAdapter implements HttpAdapter {
     });
   }
 
+  async postFiles(
+    input: string | URL | Request,
+    formData: FormData,
+    init?: RequestInit,
+  ): Promise<Response> {
+    const url = `${this.host}/${input.toString().replace("/", "")}`;
+    await this.setHeaders();
+
+    const headersWithoutContentType: Record<string, string> = {
+      ...this.headers,
+    };
+    delete headersWithoutContentType["Content-Type"];
+
+    return await fetch(url, {
+      method: "POST",
+      credentials: "include",
+      headers: headersWithoutContentType,
+      ...init,
+      body: formData,
+    });
+  }
+
   async setHeaders() {
     const cookieStore = document.cookie.split("; ");
     const token = cookieStore
