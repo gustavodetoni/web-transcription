@@ -1,9 +1,7 @@
-import { Plus } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
 import TeamSwitcher from "./team-switch";
 import type { Squad } from "@/schemas/squad";
 import UploadingButton from "@/pages/_app/-components/upload-files";
+import CategoryComponent from "@/pages/_app/-components/category-compoent";
 
 export default function NavBar({
   squads,
@@ -20,14 +18,7 @@ export default function NavBar({
         </div>
         <div className="flex flex-1 items-center justify-end gap-2">
           <UploadingButton squadId={currentSquadId} />
-          <Button className="text-sm max-sm:aspect-square max-sm:p-0" size="sm">
-            <Plus
-              aria-hidden="true"
-              className="sm:-ms-1 opacity-60"
-              size={16}
-            />
-            <span className="max-sm:sr-only">Criar Categoria</span>
-          </Button>
+          <CategoryComponent squadId={currentSquadId} />
         </div>
       </div>
     </header>

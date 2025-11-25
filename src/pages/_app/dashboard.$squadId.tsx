@@ -5,6 +5,7 @@ import { useFetchTranscription } from "@/http/transcription/fetch-transcription"
 import { createFileRoute } from "@tanstack/react-router";
 import { columns } from "./-components/table-columns";
 import { DataTableSkeleton } from "@/components/table/data-table-skeleton";
+import { useFetchCategory } from "@/http/category/fetch-category";
 
 export const Route = createFileRoute("/_app/dashboard/$squadId")({
   component: RouteComponent,
