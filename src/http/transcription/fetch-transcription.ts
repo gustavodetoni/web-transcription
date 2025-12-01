@@ -49,6 +49,6 @@ export function useFetchTranscription(
       return undefined;
     },
     initialPageParam: 1,
-    refetchInterval: 5000,
+    refetchInterval: 2000,
   });
 }

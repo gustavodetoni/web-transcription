@@ -112,16 +112,16 @@ export function DataTable<TData, TValue>({
     <div>
       {Toolbar && <Toolbar table={table} {...toolbarProps} />}
       <div className={className}>
-        <Table className="border rounded-md min-w-full">
-          <TableHeader className="sticky top-0 z-10">
+        <Table className="min-w-full border border-muted text-sm">
+          <TableHeader className="border-b border-muted">
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
+              <TableRow key={headerGroup.id} className="border-b border-muted">
                 {headerGroup.headers.map((header, index) => {
                   return (
                     <TableHead
                       key={`${header.id}-${index}`}
                       colSpan={header.colSpan}
-                      className="py-1"
+                      className="py-1 border-muted border-r last:border-r-0"
                     >
                       {header.isPlaceholder
                         ? null
@@ -143,7 +143,10 @@ export function DataTable<TData, TValue>({
                   data-state={row.getIsSelected() && "selected"}
                 >
                   {row.getVisibleCells().map((cell, index) => (
-                    <TableCell key={`${cell.id}-${index}`}>
+                    <TableCell
+                      key={`${cell.id}-${index}`}
+                      className="border-r border-muted last:border-r-0 p-2"
+                    >
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext(),

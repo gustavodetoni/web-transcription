@@ -13,6 +13,8 @@ import { UploadIcon } from "lucide-react";
 
 export default function UploadingButton({ squadId }: { squadId: string }) {
   const [files, setFiles] = useState<File[]>([]);
+  const [open, setOpen] = useState(false);
+
   const { mutateAsync: uploadMutation, isPending } =
     useUploadingAudios(squadId);
 
@@ -35,6 +37,7 @@ export default function UploadingButton({ squadId }: { squadId: string }) {
     try {
       await uploadMutation(files);
       setFiles([]);
+      setOpen(false);
       toast.success("Upload concluído com sucesso");
     } catch (error) {
       toast.error(
@@ -46,14 +49,13 @@ export default function UploadingButton({ squadId }: { squadId: string }) {
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="secondary">
           <UploadIcon className="h-4 w-4" />
           Upload
         </Button>
       </DialogTrigger>
-
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Enviar arquivos</DialogTitle>
@@ -71,6 +73,7 @@ export default function UploadingButton({ squadId }: { squadId: string }) {
             type="file"
             multiple
             className="hidden"
+            accept="audio/*,.mp3,.mp4,.wav"
             id="fileInput"
             onChange={handleSelectFiles}
           />

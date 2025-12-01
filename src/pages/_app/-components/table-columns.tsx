@@ -59,9 +59,16 @@ export const columns: ColumnDef<Transcription>[] = [
       const status = row.original.status;
 
       const isGenerating =
-        status === STATUS.UPLOADING ||
-        status === STATUS.TRANSCRIBING ||
-        status === STATUS.CATEGORIZING;
+        status === STATUS.TRANSCRIBING || status === STATUS.CATEGORIZING;
+
+      if (status === STATUS.UPLOADING) {
+        return (
+          <div className="flex items-center gap-2">
+            <Loader className="h-4 w-4 text-white animate-spin" />
+            <span className="text-muted-foreground">Agurdando...</span>
+          </div>
+        );
+      }
 
       if (isGenerating) {
         return (
@@ -181,12 +188,10 @@ export const columns: ColumnDef<Transcription>[] = [
   },
   {
     accessorKey: "pinned",
-    header: ({ column }) => (
-      <DataTableColumnHeader column={column} title="Fixado" />
-    ),
+    header: "",
     cell: ({ row }) => {
       return (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 pl-10">
           {row.original.pinned ? (
             <Star className="h-4 w-4 fill-yellow-400 text-yellow-500 cursor-pointer" />
           ) : (
@@ -195,5 +200,6 @@ export const columns: ColumnDef<Transcription>[] = [
         </div>
       );
     },
+    enableSorting: false,
   },
 ];

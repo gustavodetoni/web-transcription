@@ -11,7 +11,7 @@ export default function NavBar({
   currentSquadId: string;
 }) {
   return (
-    <header className="border-b px-4 md:px-6">
+    <header className="border-b px-3">
       <div className="flex h-16 items-center justify-between gap-4">
         <div className="flex flex-1 items-center gap-2">
           <TeamSwitcher teams={squads} currentSquadId={currentSquadId} />
